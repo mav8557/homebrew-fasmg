@@ -24,6 +24,17 @@ class Fasmg < Formula
     chmod 0755, bin/"fasmg"
   end
 
+  def caveats
+    return if Hardware::CPU.intel?
+    return if File.exist?("/Library/Apple/usr/libexec/oah/libRosettaRuntime")
+
+    <<~EOS
+      fasmg is an x86_64 binary and Apple Silicon needs Rosetta 2 to run it.
+      Install it with:
+        softwareupdate --install-rosetta --agree-to-license
+    EOS
+  end
+
   test do
     cp pkgshare/"examples/x86/hello.asm", testpath
     system bin/"fasmg", "hello.asm", "hello.com"

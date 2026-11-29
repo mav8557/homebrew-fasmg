@@ -7,11 +7,11 @@ fasmg is the successor to fasm 1. Upstream ships macOS builds of fasmg, but **no
 ## Install
 
 ```sh
-brew tap <your-github-user>/fasmg
+brew tap mav8557/fasmg
 brew install fasmg
 ```
 
-Replace `<your-github-user>` with the GitHub account that hosts this repository. Homebrew expects the repo to be named `homebrew-fasmg`, which lets `brew tap <user>/fasmg` resolve it.
+Homebrew expects the repo to be named `homebrew-fasmg`, which lets `brew tap <user>/fasmg` resolve it.
 
 ## Notes
 
