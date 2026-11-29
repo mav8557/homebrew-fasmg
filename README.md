@@ -15,6 +15,6 @@ Homebrew expects the repo to be named `homebrew-fasmg`, which lets `brew tap <us
 
 ## Notes
 
-- The binary is the upstream x86_64 Mach-O build. On Apple Silicon it runs under Rosetta 2. If prompted, install it with `softwareupdate --install-rosetta`.
+- The binary is the upstream x86_64 Mach-O build. On Apple Silicon, Rosetta 2 is a hard requirement: the install stops with an error until it's present. Install it with `softwareupdate --install-rosetta --agree-to-license`.
 - The wrapper sets `INCLUDE` to the bundled `examples/x86/include`, so `include '8086.inc'`-style lookups work.
 - The upstream download URL is not versioned. When upstream publishes a new release, update `url`, `version` and `sha256` in `Formula/fasmg.rb`.

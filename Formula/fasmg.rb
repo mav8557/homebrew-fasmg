@@ -1,3 +1,20 @@
+class RosettaRequirement < Requirement
+  fatal true
+
+  satisfy(build_env: false) do
+    !Hardware::CPU.arm? ||
+      File.exist?("/Library/Apple/usr/libexec/oah/libRosettaRuntime")
+  end
+
+  def message
+    <<~EOS
+      fasmg is an x86_64 binary and needs Rosetta 2 on Apple Silicon.
+      Install it with:
+        softwareupdate --install-rosetta --agree-to-license
+    EOS
+  end
+end
+
 class Fasmg < Formula
   desc "Flat assembler g: programmable assembler, successor to fasm 1"
   homepage "https://flatassembler.net/"
@@ -7,6 +24,7 @@ class Fasmg < Formula
   license "BSD-3-Clause"
 
   depends_on :macos
+  depends_on RosettaRequirement
 
   def install
     # The x86_64 Mach-O build; on Apple Silicon it runs under Rosetta 2.
@@ -22,17 +40,6 @@ class Fasmg < Formula
       exec "#{libexec}/fasmg" "$@"
     SH
     chmod 0755, bin/"fasmg"
-  end
-
-  def caveats
-    return if Hardware::CPU.intel?
-    return if File.exist?("/Library/Apple/usr/libexec/oah/libRosettaRuntime")
-
-    <<~EOS
-      fasmg is an x86_64 binary and Apple Silicon needs Rosetta 2 to run it.
-      Install it with:
-        softwareupdate --install-rosetta --agree-to-license
-    EOS
   end
 
   test do
